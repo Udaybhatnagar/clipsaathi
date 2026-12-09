@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ClipSaathi — long video to short clips</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237C5CFF'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand" aria-label="ClipSaathi home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5l12 7-12 7z" fill="currentColor" /></svg>
+      </span>
+      ClipSaathi
+    </a>
+    <div class="status-pills" id="status-pills" aria-label="Setup status"></div>
+    <button class="btn btn-ghost" id="open-settings" type="button">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Settings
+    </button>
+  </header>
+
+  <main id="app" class="container" aria-live="polite"></main>
+
+  <!-- Settings dialog -->
+  <dialog id="settings" class="dialog" aria-labelledby="settings-title">
+    <form method="dialog" id="settings-form">
+      <div class="dialog-head">
+        <h2 id="settings-title">Settings</h2>
+        <button class="icon-btn" value="cancel" aria-label="Close settings">✕</button>
+      </div>
+      <p class="muted">Free keys, no card needed. They are saved in the <code>.env</code> file on this computer only.</p>
+      <label class="field">
+        <span>Groq API key <em>(speech to text — required)</em></span>
+        <input name="groq_key" autocomplete="off" placeholder="gsk_..." />
+        <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Get a free Groq key ↗</a>
+      </label>
+      <label class="field">
+        <span>Gemini API key <em>(picks best moments + titles — optional)</em></span>
+        <input name="gemini_key" autocomplete="off" placeholder="AIza..." />
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Get a free Gemini key ↗</a>
+      </label>
+      <details class="advanced">
+        <summary>Advanced</summary>
+        <label class="field"><span>Gemini model</span><input name="gemini_model" /></label>
+        <label class="field">
+          <span>Whisper model</span>
+          <select name="groq_model">
+            <option value="whisper-large-v3">whisper-large-v3 (best for Hindi)</option>
+            <option value="whisper-large-v3-turbo">whisper-large-v3-turbo (faster)</option>
+          </select>
+        </label>
+      </details>
+      <p class="form-error" id="settings-error" role="alert"></p>
+      <div class="dialog-foot">
+        <button class="btn btn-ghost" value="cancel">Cancel</button>
+        <button class="btn btn-primary" id="save-settings" value="default">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

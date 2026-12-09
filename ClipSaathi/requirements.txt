@@ -1,0 +1,4 @@
+requests>=2.31
+yt-dlp            # for YouTube links (keep it updated: python -m pip install -U yt-dlp)
+# Optional, only for offline transcription without a Groq key:
+# faster-whisper>=1.0
